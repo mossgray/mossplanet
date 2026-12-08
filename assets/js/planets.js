@@ -269,10 +269,9 @@
   // 文字は白、まわり8方向に1ドットの縁取り。
   // 縁の色は、惑星の影の色（惑星の色に #0a399b を4割）を、さらに #0b1b1a へ45%寄せた色
   var TITLE_FONT = '12px "mossplanet title"';
-  var TITLE_FALLBACK = '700 12px "Noto Sans JP", system-ui, sans-serif';
   var TITLE_LINE = 12; // 行の間隔（ドット）
   var TEXT = [11, 27, 26]; // #0b1b1a
-  var titleFont = null; // 読み込み後に TITLE_FONT か TITLE_FALLBACK
+  var titleFont = null; // フォントが使えるようになったら TITLE_FONT（それまでタイトルは描かない）
 
   // 確認用URLだけ：?edge=dark で縁を #0b1b1a にした版を見られる（本番では使わない）
   var space = document.querySelector(".space");
@@ -322,11 +321,16 @@
     return v > 0 ? v : 0;
   }
 
+  // 描くのは、フォントが使えるようになっていて、惑星が実際に「大きさ×倍率」の幅で組み上がっているときだけ。
+  // CSS が効く前やページの組み立て中に測ると倍率を読み違えるので、そのときは描かずに、大きさが変わるのを待つ（ResizeObserver）。
+  // 同じ大きさ・倍率で描いてあれば描き直さない
   function drawTitle(canvas, size) {
     if (!titleFont) return;
-    var scale = scaleOf(canvas, "--scale") || 1;
+    var scale = scaleOf(canvas, "--scale");
     var ts = scaleOf(canvas, "--title-scale") || scale;
-    canvas.dataset.scales = scale + "/" + ts;
+    if (!scale || canvas.parentNode.offsetWidth !== size * scale) return;
+    var key = size + "/" + scale + "/" + ts;
+    if (canvas.dataset.drawn === key) return;
     var full = canvas.dataset.title || "";
     var work = document.createElement("canvas").getContext("2d");
     work.font = titleFont;
@@ -374,6 +378,7 @@
     st.height = H * ts + "px";
     st.left = left + "px";
     st.top = top + "px";
+    canvas.dataset.drawn = key;
     canvas.hidden = false;
     var link = canvas.closest(".planet-link");
     if (link) link.classList.add("has-title");
@@ -387,19 +392,54 @@
     }
   }
 
-  // フォントの読み込みが終わってから描く。読み込めなかったら（3秒待っても来なければ）通常のフォントで描く
+  // キャンバスが本当にドット絵のフォントで文字を組めるか。読み込みの知らせの直後は、まだ代わりのフォントで
+  // 測ってしまうブラウザがあるので、代わりのフォント（serif・sans-serif）と幅が違うことで確かめる
+  // （ドット絵のフォントは1文字が8ドットか4ドットの幅で、代わりのフォントの12px とは幅が違う）
+  function titleFontReady() {
+    if (document.fonts && document.fonts.check && !document.fonts.check(TITLE_FONT)) return false;
+    var probe = (document.querySelector(".planet-title") || {}).dataset;
+    var text = (probe && probe.title) || "イラスト";
+    var c = document.createElement("canvas").getContext("2d");
+    c.font = TITLE_FONT;
+    var w = c.measureText(text).width;
+    c.font = "12px serif";
+    var a = c.measureText(text).width;
+    c.font = "12px sans-serif";
+    var b = c.measureText(text).width;
+    return w !== a && w !== b;
+  }
+
+  // フォントの読み込みが終わってから描く。待っている間はタイトルを描かない（惑星だけ。惑星の下の日本語名はそのまま見える）。
+  // 間違った大きさの文字を一瞬でも出さないため、代わりのフォントでは描かない。
+  // 時間がかかっても待ち続け、あとから読み込めたらその時に描く（惑星の表示や操作は待たない）。
+  // 読み込みに失敗したら、タイトルは描かず、日本語名を惑星の下に出したままにする
   function loadTitleFont() {
     if (!document.querySelector(".planet-title")) return;
-    var done = false;
-    function finish(ok) {
-      if (done) return;
-      done = true;
-      titleFont = ok ? TITLE_FONT : TITLE_FALLBACK;
-      drawTitles();
+    if (!document.fonts || !document.fonts.load) return;
+    var tries = 0;
+    function attempt() {
+      if (titleFont) return;
+      if (titleFontReady()) {
+        titleFont = TITLE_FONT;
+        drawTitles();
+      } else if (++tries < 60) {
+        // 読み込めたのにまだ使えないときは、次の描画のときにもう一度確かめる（1秒ほど）
+        requestAnimationFrame(attempt);
+      }
     }
-    if (!document.fonts || !document.fonts.load) { finish(false); return; }
-    document.fonts.load(TITLE_FONT).then(function (faces) { finish(faces && faces.length > 0); }, function () { finish(false); });
-    window.setTimeout(function () { finish(false); }, 3000);
+    function tryLoad() {
+      tries = 0;
+      document.fonts.load(TITLE_FONT).then(function (faces) {
+        if (faces && faces.length > 0) attempt();
+      }, function () {});
+    }
+    tryLoad();
+    // ほかのフォントの読み込みが終わったときにも確かめる（最初の load が途中で諦めたときの保険）
+    if (document.fonts.addEventListener) {
+      document.fonts.addEventListener("loadingdone", function () { if (!titleFont) tryLoad(); });
+    }
+    // 3秒たっても描けていなければ、もう一度読み込みを頼む（待っている間も惑星は動いている）
+    window.setTimeout(function () { if (!titleFont) tryLoad(); }, 3000);
   }
 
   /* ---------- 起動 ---------- */
@@ -442,26 +482,27 @@
     };
     if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onChange);
     else if (reduceMotion.addListener) reduceMotion.addListener(onChange);
-    // 画面幅が変わって惑星の大きさ（--planet-dots）が変わったら描き直す
+    // 画面幅が変わって惑星の大きさ（--planet-dots）や倍率が変わったら描き直す。
+    // 惑星の枠の実際の大きさの変化（ページの組み立ての完了、画面の向きの変更を含む）を ResizeObserver で見る。
+    // タイトルは、大きさと倍率が前に描いたときと違えば、改行と位置も決め直す（drawTitle の中で比べる）
     var queued = false;
-    window.addEventListener("resize", function () {
+    function relayout() {
       if (queued) return;
       queued = true;
       requestAnimationFrame(function () {
         queued = false;
-        var changed = false;
         for (var i = 0; i < planets.length; i++) {
-          if (planets[i].setup()) {
-            planets[i].draw();
-            changed = true;
-          }
+          if (planets[i].setup()) planets[i].draw();
         }
-        // 惑星の大きさや倍率が変わったら、タイトルの改行と位置も決め直す
-        var title = document.querySelector(".planet-title[data-scales]");
-        if (title && title.dataset.scales !== (scaleOf(title, "--scale") || 1) + "/" + (scaleOf(title, "--title-scale") || scaleOf(title, "--scale") || 1)) changed = true;
-        if (changed) drawTitles();
+        drawTitles();
       });
-    });
+    }
+    window.addEventListener("resize", relayout);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(relayout);
+      var bodies = document.querySelectorAll(".planet-body");
+      for (var k = 0; k < bodies.length; k++) ro.observe(bodies[k]);
+    }
   }
 
   init();
