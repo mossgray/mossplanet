@@ -22,7 +22,7 @@ booth:
   text: "My pixel art collection, \"Pixel Art Illustration Collection vol.1,\" first released at COMITIA, is available by mail order on BOOTH. Centered on scenes from the gamebook Flourish, it's a book for taking your time with a world made of pixels. (The illustrations in it can also be seen on this site.)"
 ---
 
-Hi, I'm Moss (mossgray). I'm a freelance illustrator, creating under the motto "cute, with a spoonful of wonder."
+Hi, I'm Moss (mossgray). Alongside my full-time job, I create independently under the motto "cute, with a spoonful of wonder."
 
 Character illustrations, pixel art, gamebooks, Live2D — I make all sorts of things. On this site, each of my activities is a "planet," and together they form a small universe.
 

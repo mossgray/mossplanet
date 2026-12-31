@@ -27,7 +27,7 @@
 
 ### 自己紹介
 
-はじめまして、モスです。フリーランスのイラストレーターとして、「かわいいに、わくわくをひとさじ」を合言葉に制作しています。
+はじめまして、モスです。会社員として働きながら、「かわいいに、わくわくをひとさじ」を合言葉に、個人で制作をしています。
 
 キャラクターイラスト、ピクセルアート、ゲームブック、Live2Dなど、つくるものはいろいろ。ひとつひとつの活動を「惑星」に見立てて、このサイトでは小さな宇宙として並べています。
 
@@ -72,76 +72,23 @@
 
 対象ファイル：content/contact/_index.md
 
+2026-12-31（依頼 030）に短くしました。「依頼の窓口」「進め方」「規約」と「お受けしていないもの」の行はサイトから外し、docs/commission-terms.md（お見積もりのときに送る条件の原本）に移しました。
+
 ### 冒頭の案内
 
 イラストやピクセルアートのご依頼、お仕事のご相談はこちらからどうぞ。内容が固まっていなくてもかまいません。「こんなことはできますか？」から、お気軽にお問い合わせください。
 
 ### できること
 
-- **キャラクターイラスト**：TRPGのキャラクター、SNSアイコン、配信用ビジュアルなど → 作品例：イラストの惑星
-- **ピクセルアート**：キャラクター、アイコン、背景つきのシーンなど → 作品例：ピクセルアートの惑星
-- **Live2Dモデル制作**：キャラクターデザインからモデルイラストの描き起こし、パーツ分け、モデリング、アニメーション → 作品例：Live2Dの惑星
-- **ゲーム・出版物のイラスト**：ゲームブックやTRPGシナリオの表紙、挿絵、カードなど → 作品例：イラストの惑星、ゲームブックの惑星
+キャラクターイラスト／ピクセルアート／Live2Dモデル制作／ゲームや出版物のイラスト
 
-お受けしていないもの：成人向けの内容、生成AIへの学習を目的としたご依頼。
+### お返事について
 
-### 依頼の窓口
+会社員として働きながら制作しているため、平日の日中はお返事できないことがあります。お返事は5日以内にします。料金やお支払い、キャンセルなどの条件は、お見積もりのときにお伝えします。
 
-| こんなときは | 窓口 |
-| --- | --- |
-| 個人で楽しむイラストを、おまかせで描いてほしい | Skeb |
-| 商用利用したい（配信、グッズ、ゲーム、出版物など） | フォーム |
-| ラフの確認や修正のやりとりをしながら進めたい | フォーム |
-| Live2Dモデル制作、複数枚や継続のご依頼 | フォーム |
-| 依頼以外のお問い合わせ | フォーム |
+個人で楽しむイラストを、おまかせで描いてほしい場合は、Skeb（https://skeb.jp/@mossgray_ ）からもご依頼いただけます。
 
-Skebは、文章でリクエストを送るだけで依頼できるサービスです。仕上がりはおまかせになり、途中の確認や修正はできません。細かいご希望がある場合は、フォームからご相談ください。
-
-### 進め方（フォームからのご依頼）
-
-1. **ご相談**：フォームから、用途、枚数、納期、ご予算をお知らせください。5日以内に返信します。
-2. **お見積もり**：内容をうかがい、料金とスケジュールをご提示します。ご了承いただいた時点で、正式なご依頼となります。
-3. **ラフ**：構図やポーズをご確認いただきます。
-4. **仕上げ**：線画と着彩を進め、必要に応じて途中でご確認いただきます。
-5. **納品**：データをお渡しします。
-
-### 規約
-
-**商用利用**
-
-商用利用は可能です。利用方法を事前にお知らせいただき、内容に応じて料金をお見積もりします。個人利用としてご依頼いただいた作品を、後から商用利用する場合もご相談ください。
-
-**修正の回数**
-
-ラフの段階では、大きな修正を2回まで無料で承ります。線画以降は、色味や小物などの細かな修正に限ります。それを超える修正や、構図の変更は、追加料金をいただきます。
-
-**支払いのタイミング**
-
-個人の方：お見積もりにご了承いただいた後、制作開始前に全額をお支払いください。
-
-法人・団体の方：納品後に請求書をお送りします。納品の翌月末までにお支払いください。
-
-**支払い方法**
-
-国内の方：銀行振込でお支払いください。振込手数料はご依頼者様のご負担となります。
-
-海外の方：PayPalの請求書でお支払いください。PayPalの決済手数料は、ご依頼者様にご負担いただきます。
-
-**使用範囲**
-
-納品した作品は、お見積もりのときにお伺いした用途の範囲でご利用いただけます。著作権は制作者（モス）にあり、譲渡をご希望の場合は別途ご相談ください。
-
-次のことはお断りしています：第三者への再配布や転売、画像の大きな加工、生成AIの学習への利用、作品を自作として公開すること。
-
-制作した作品は、公開後に制作実績として、このサイトやSNSに掲載することがあります。掲載を控えてほしい場合は、ご依頼のときにお知らせください。
-
-**キャンセル**
-
-正式なご依頼の後にキャンセルされる場合は、進み具合に応じて料金をいただきます（ラフの提出前：0％、ラフの提出後：30％、線画以降：全額）。制作者の都合で納品できなくなった場合は、お支払いいただいた全額を返金します。
-
-**納品形式**
-
-イラストはPNG、Live2Dモデルはモデルデータ一式でお渡しします。サイズは用途（Web用、配信用、印刷用など）に合わせて、ご相談のうえ決めます。PSDなどの制作データが必要な場合は、ご依頼のときにご相談ください。
+特定商取引法に基づく表記は、こちらのページ（/legal/）をご覧ください。
 
 ---
 
@@ -223,7 +170,7 @@ mossplanet（以下「当サイト」）は、イラストレーター・モス�
 
 対象ファイル：content/about/index.en.md
 
-Hi, I'm Moss (mossgray). I'm a freelance illustrator, creating under the motto "cute, with a spoonful of wonder."
+Hi, I'm Moss (mossgray). Alongside my full-time job, I create independently under the motto "cute, with a spoonful of wonder."
 
 Character illustrations, pixel art, gamebooks, Live2D — I make all sorts of things. On this site, each of my activities is a "planet," and together they form a small universe.
 
@@ -243,40 +190,21 @@ Now and then, the planets connect. Pixel art drawn for a game becomes an illustr
 
 対象ファイル：content/contact/_index.en.md
 
+2026-12-31（依頼 030）に短くしました。外した文章は docs/commission-terms.md にあります。
+
 **Intro**
 
 Commissions for illustration and pixel art, and other work inquiries, are welcome here. I'm happy to hear from clients outside Japan, and you can write to me in English. Your idea doesn't need to be fully formed — feel free to start with "Is something like this possible?"
 
 **What I can make**
 
-- **Character illustrations**: TRPG characters, social media icons, streaming visuals, and more → Examples: Illustration planet
-- **Pixel art**: characters, icons, scenes with backgrounds, and more → Examples: Pixel Art planet
-- **Live2D models**: from character design and model illustration to part separation, rigging, and animation → Examples: Live2D planet
-- **Art for games and publications**: covers, illustrations, and cards for gamebooks and TRPG scenarios → Examples: Illustration planet, Gamebooks planet
+Character illustrations / pixel art / Live2D models / art for games and publications
 
-Not accepted: adult content, and requests intended for training generative AI.
+**About replies**
 
-**How to commission**
+I create alongside a full-time job, so I may not be able to reply during weekday daytime (Japan time). I'll reply within 5 days. Pricing, payment, cancellation, and other terms will be shared with your quote.
 
-| If you want to… | Where |
-| --- | --- |
-| Get a personal-use illustration, leaving the details to me | Skeb |
-| Use the art commercially (streaming, merchandise, games, publications) | Contact form |
-| Review the rough sketch and request revisions along the way | Contact form |
-| Order a Live2D model, multiple pieces, or ongoing work | Contact form |
-| Ask about anything other than a commission | Contact form |
-
-Skeb lets you commission simply by sending a written request, and it handles payment and translation. The result is left to the artist, and there are no check-ins or revisions along the way. If you have detailed requests, please contact me through the form.
-
-**Process (commissions through the form)**
-
-1. **Request**: Send your purpose, number of pieces, deadline, and budget through the form. I'll reply within 5 days (JST).
-2. **Quote**: I'll send a quote and schedule. The commission becomes official once you approve.
-3. **Rough sketch**: You review the composition and pose.
-4. **Finishing**: Line art and coloring, with check-ins along the way as needed.
-5. **Delivery**: I send you the files.
-
-Prices are quoted in Japanese yen. Payment from outside Japan is made by PayPal invoice, and the PayPal fee is paid by the client.
+For a personal-use illustration where you leave the details to me, you can also commission me through Skeb (https://skeb.jp/@mossgray_).
 
 ### 送信完了ページ
 
@@ -318,6 +246,8 @@ My pixel art collection, "Pixel Art Illustration Collection vol.1," first releas
 ### 依頼ページの Terms（規約）
 
 対象ファイル：content/contact/_index.en.md
+
+※ 2026-12-31（依頼 030）にサイトから外しました。原本は docs/commission-terms.md にあります。
 
 冒頭に、日本語版が優先する旨の一文を入れてください。
 
