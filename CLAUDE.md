@@ -4,6 +4,7 @@
 仕様は docs/spec.md を正とする。仕様と食い違う変更をする前に、必ず本人に確認する（依頼ファイルによる変更は、作業ルールの docs/requests/ の項のとおり）。
 
 ## 作業ルール
+- 本人への返答と、docs/requests/ のレポートは、日本語で書く。
 - 作業は renewal ブランチで行う。main への統合と push は、本人の明示的な指示があるときだけ行う。
 - main は本番（mossplanet.com。2026年11月25日にリニューアルを公開）。公開の流れは次のとおり。
   - renewal で作業して push し、確認用URL（https://renewal--mossplanet.netlify.app/ ）で本人が確かめる。
